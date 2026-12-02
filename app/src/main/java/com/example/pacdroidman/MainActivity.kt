@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         rootLayout.addView(gameView)
 
         val themeButton = Button(this).apply {
-            text = "Switch Theme"
+            text = getString(R.string.switch_theme)
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT

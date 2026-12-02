@@ -50,6 +50,7 @@ class GameView(context: Context) : SurfaceView(context), Runnable {
         if (event.action == MotionEvent.ACTION_UP) {
             if (engine.state != GameEngine.GameState.PLAYING) {
                 engine.restart()
+                performClick()
                 return true
             }
 
@@ -63,10 +64,16 @@ class GameView(context: Context) : SurfaceView(context), Runnable {
                 if (dy > 0) engine.pacman.changeDirection(Vector2D(0f, 1f))
                 else engine.pacman.changeDirection(Vector2D(0f, -1f))
             }
+            performClick()
         } else if (event.action == MotionEvent.ACTION_DOWN) {
             downX = event.x
             downY = event.y
         }
+        return true
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
         return true
     }
 
