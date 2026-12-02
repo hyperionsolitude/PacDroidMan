@@ -3,6 +3,7 @@ package com.example.pacdroidman.view
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import androidx.core.graphics.toColorInt
 import android.graphics.Paint
 import android.view.MotionEvent
 import android.view.SurfaceView
@@ -96,7 +97,7 @@ class GameView(context: Context) : SurfaceView(context), Runnable {
                 paint.color = when (tile) {
                     TileType.WALL -> engine.currentTheme.wall
                     TileType.PELLET -> engine.currentTheme.pellet
-                    TileType.POWER_PELLET -> Color.parseColor("#FFB8B8FF")
+                    TileType.POWER_PELLET -> "#FFB8B8FF".toColorInt()
                     TileType.EMPTY -> engine.currentTheme.background
                 }
 
@@ -116,7 +117,7 @@ class GameView(context: Context) : SurfaceView(context), Runnable {
         // Draw Ghosts
         engine.ghosts.forEach { ghost ->
             paint.color = if (ghost.mode == com.example.pacdroidman.entities.GhostMode.FRIGHTENED) {
-                Color.parseColor("#2121FF")
+                "#2121FF".toColorInt()
             } else {
                 ghost.color
             }

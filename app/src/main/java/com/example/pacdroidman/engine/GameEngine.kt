@@ -1,6 +1,7 @@
 package com.example.pacdroidman.engine
 
 import android.graphics.Color
+import androidx.core.graphics.toColorInt
 import com.example.pacdroidman.entities.*
 import com.example.pacdroidman.model.GameMap
 import com.example.pacdroidman.model.TileType
@@ -20,15 +21,15 @@ class GameEngine {
 
     val darkTheme = Theme(
         background = Color.BLACK,
-        wall = Color.parseColor("#2121FF"),
+        wall = "#2121FF".toColorInt(),
         pellet = Color.WHITE,
         text = Color.WHITE
     )
 
     val lightTheme = Theme(
-        background = Color.parseColor("#D3D3D3"),
-        wall = Color.parseColor("#4B0082"),
-        pellet = Color.parseColor("#FFD700"),
+        background = "#D3D3D3".toColorInt(),
+        wall = "#4B0082".toColorInt(),
+        pellet = "#FFD700".toColorInt(),
         text = Color.BLACK
     )
 
